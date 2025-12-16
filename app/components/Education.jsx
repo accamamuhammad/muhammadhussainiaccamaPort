@@ -2,7 +2,7 @@ import React from "react";
 
 const Education = (props) => {
   return (
-    <main className="w-full mb-3">
+    <main className="w-full mb-3 px-7">
       <h1 className="text-xl mb-4 text-primaryText font-semibold">Education</h1>
       <div className="w-full gap-5 flex flex-col justify-between items-center">
         {props.data.map((item, index) => {

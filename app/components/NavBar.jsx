@@ -25,7 +25,7 @@ const NavBar = () => {
     "sm:px-3 text-[0.85rem] text-secondaryText hover:text-primaryText sm:border-secondaryText";
 
   return (
-    <nav className="w-full h-fit mt-16 flex items-center justify-between">
+    <nav className="w-full h-fit mt-10 flex items-center justify-between pl-5 pr-11">
       <div className="gap-2.5 flex items-center justify-center flex-row">
         <Image
           width={45}

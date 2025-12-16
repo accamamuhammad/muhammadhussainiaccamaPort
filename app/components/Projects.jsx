@@ -8,7 +8,7 @@ const Projects = (props) => {
     "text-gray-400 cursor-pointer underline hover:decoration-secondaryText hover:decoration-2 underline-offset-4";
 
   return (
-    <div className="w-full" id="projects">
+    <div className="w-full px-7" id="projects">
       <h1 className="text-xl mb-4 text-primaryText font-semibold">Projects</h1>
       <ul className="gap-5 text-xs sm:text-sm flex flex-col items-start justify-start">
         {/* Projects List */}

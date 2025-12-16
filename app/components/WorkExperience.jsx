@@ -2,7 +2,7 @@ import React from "react";
 
 const WorkExperience = (props) => {
   return (
-    <main className="w-full mb-3">
+    <main className="w-full mb-3 px-7">
       <h1 className="text-xl mb-4 text-primaryText font-semibold">
         Work Experience
       </h1>

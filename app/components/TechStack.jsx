@@ -5,7 +5,7 @@ const TechStack = (props) => {
   const listStylingLearning = "text-xs sm:text-sm text-TertiaryBg";
 
   return (
-    <div className="w-full mb-3">
+    <div className="w-full mb-3  px-7">
       <h1 className="text-xl mb-4 text-primaryText font-semibold">Tech</h1>
       <ul className="gap-3 flex flex-col">
         {props.data.map((item, index) => {

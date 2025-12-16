@@ -139,7 +139,7 @@ export default function Home() {
   return (
     <main className="w-screen h-fit bg-primaryBg flex items-center justify-center">
       <div
-        className={`${"font-mono w-screen h-fit sm:w-[760px] mx-7 gap-12 sm:gap-16 flex items-center justify-start flex-col"}`}
+        className={`${"font-mono w-screen h-fit sm:w-[760px] gap-12 sm:gap-16 flex items-center justify-start flex-col"}`}
       >
         <NavBar />
         <AboutMe data={description} />
