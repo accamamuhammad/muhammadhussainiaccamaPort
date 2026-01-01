@@ -28,10 +28,10 @@ export default function Home() {
   // My Projects
   const projects = [
     {
-      link: "https://locky-link.vercel.app/",
-      title: "Locky-link",
+       title: "Envision Consulting",
+      link: "https://vision-template-website.vercel.app/",
       description:
-        "Locky-Link is a minimalistic web application that allows users to send messages securely through unique, password-protected links. 🔐",
+        "A polished, strategic website for coaches & consultants designed to attract and convert the right clients 🤝",
       state: "complete",
     },
     {
@@ -39,13 +39,6 @@ export default function Home() {
       title: "Business Consultant",
       description:
         "A professionally built website designed for business coaches & consultants, that converts leads into clients 💼",
-      state: "complete",
-    },
-    {
-      link: "https://charity-ngo-site-d9s2.vercel.app/",
-      title: "Charity NGO",
-      description:
-        "A landing page for a nonprofit organization created to enable the organization to reach communities for long-lasting change. 🤝",
       state: "complete",
     },
     {
@@ -62,6 +55,13 @@ export default function Home() {
         "Just a harmless game of Rock, Paper, Scissors ✌️… or is it? Challenge yourself and see if you can outsmart the computer’s next move.",
       state: "complete",
     },
+        {
+      link: "https://locky-link.vercel.app/",
+      title: "Locky-link",
+      description:
+        "Locky-Link is a minimalistic web application that allows users to send messages securely through unique, password-protected links. 🔐",
+      state: "complete",
+    },
     {
       link: "https://dua-tracker.vercel.app/",
       title: "Dua Tracker",
@@ -74,9 +74,9 @@ export default function Home() {
   // Work Experience
   const experience = [
     {
-      workPlace: "Kennie Technologies",
-      date: "February 2025 - May 2025",
-      position: "Intern",
+      workPlace: "Nile MSSN",
+      date: "December 2025 - Present",
+      position: "Web Developer",
     },
     {
       workPlace: "Protus Web",
@@ -131,9 +131,10 @@ export default function Home() {
     { name: "Git, Github", state: "complete" },
     { name: "Vercel", state: "complete" },
     { name: "NodeJS", state: "complete" },
+    { name: "API Design", state: "progress" },
     { name: "ExpressJS", state: "progress" },
-    { name: "MySQL", state: "progress" },
-    { name: "MongoDB", state: "progress" },
+    { name: "PostgreSQL", state: "progress" },
+    { name: "Prisma", state: "progress" },
   ];
 
   return (
