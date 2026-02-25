@@ -28,7 +28,14 @@ export default function Home() {
   // My Projects
   const projects = [
     {
-       title: "Envision Consulting",
+      title: "LoadStack",
+      link: "https://vision-template-website.vercel.app/",
+      description:
+        "AI powered site that gives you the right VS Code extensions based on what software your currently using 👨🏽‍💻",
+      state: "complete",
+    },
+    {
+      title: "Envision Consulting",
       link: "https://vision-template-website.vercel.app/",
       description:
         "A polished, strategic website for coaches & consultants designed to attract and convert the right clients 🤝",
@@ -40,34 +47,6 @@ export default function Home() {
       description:
         "A professionally built website designed for business coaches & consultants, that converts leads into clients 💼",
       state: "complete",
-    },
-    {
-      link: "https://pinnacle-international-fitness.netlify.app/",
-      title: "Pinnacle Fitness",
-      description:
-        "A website to help people start their fitness journey, and tae  🏋🏽‍♀️. It offers guidance, motivation, and tools to build lasting healthy habits.",
-      state: "complete",
-    },
-    {
-      link: "https://rock-paper-scissors-game-iota-nine.vercel.app/",
-      title: "Rock Paper Scissors",
-      description:
-        "Just a harmless game of Rock, Paper, Scissors ✌️… or is it? Challenge yourself and see if you can outsmart the computer’s next move.",
-      state: "complete",
-    },
-        {
-      link: "https://locky-link.vercel.app/",
-      title: "Locky-link",
-      description:
-        "Locky-Link is a minimalistic web application that allows users to send messages securely through unique, password-protected links. 🔐",
-      state: "complete",
-    },
-    {
-      link: "https://dua-tracker.vercel.app/",
-      title: "Dua Tracker",
-      description:
-        "Stay Connected to Your Duas, Strengthen Your Connection with Allah. 📿 Track, organize, and reflect on your daily prayers effortlessly.",
-      state: "pending",
     },
   ];
 
@@ -87,11 +66,6 @@ export default function Home() {
 
   // Education
   const education = [
-    {
-      place: "Harvard University",
-      date: "October 2025",
-      title: "HarvardX: CS50's Web Programming with Python and JavaScript",
-    },
     {
       place: "Bro Code",
       date: "May 2025",
