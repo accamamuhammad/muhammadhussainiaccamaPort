@@ -101,14 +101,11 @@ export default function Home() {
     { name: "Tailwind", state: "complete" },
     { name: "JavaScript", state: "complete" },
     { name: "Typescript", state: "complete" },
-    { name: "Firebase", state: "complete" },
+    { name: "Prisma", state: "complete" },
+    { name: "Neon", state: "complete" },
     { name: "Git, Github", state: "complete" },
+        { name: "NodeJS", state: "complete" },
     { name: "Vercel", state: "complete" },
-    { name: "NodeJS", state: "complete" },
-    { name: "API Design", state: "progress" },
-    { name: "ExpressJS", state: "progress" },
-    { name: "PostgreSQL", state: "progress" },
-    { name: "Prisma", state: "progress" },
   ];
 
   return (
