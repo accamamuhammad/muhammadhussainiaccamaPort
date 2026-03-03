@@ -1,14 +1,78 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client"
-  output   = "../app/generated/prisma"
+  output   = "../generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
+}
+
+model Profile {
+  id        String   @id @default(uuid())
+  intro     String
+  name      String
+  aboutMe   String   @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relationships
+  links       SocialLink[]
+  projects    Project[]
+  experience  WorkExperience[]
+  education   Education[]
+  posts       BlogPost[]
+  techStack   TechItem[]
+}
+
+model SocialLink {
+  id        Int     @id @default(autoincrement())
+  platform  String
+  url       String
+  profileId String
+  profile   Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+}
+
+model Project {
+  id          Int     @id @default(autoincrement())
+  title       String
+  link        String
+  description String  @db.Text
+  state       String  // e.g., "complete"
+  profileId   String
+  profile     Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+}
+
+model WorkExperience {
+  id        Int     @id @default(autoincrement())
+  workPlace String
+  date      String  // Using string to match your "Month Year - Present" format
+  position  String
+  profileId String
+  profile   Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+}
+
+model Education {
+  id        Int     @id @default(autoincrement())
+  place     String
+  date      String
+  title     String
+  profileId String
+  profile   Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+}
+
+model BlogPost {
+  id        Int     @id @default(autoincrement())
+  date      String
+  title     String
+  link      String
+  profileId String
+  profile   Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+}
+
+model TechItem {
+  id        Int     @id @default(autoincrement())
+  name      String
+  state     String
+  profileId String
+  profile   Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
 }

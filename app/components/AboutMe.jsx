@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+
 // Github
 import DarkGithub from "../../public/assets/icons/GithubDark.svg";
 import LightGithub from "../../public/assets/icons/GithubLight.svg";
@@ -11,13 +12,9 @@ import LightEmail from "../../public/assets/icons/EnveloperLight.svg";
 import DribbleIcon from "../../public/assets/icons/dribbble-logo.png";
 // Blog
 import BlogIcon from "../../public/assets/icons/pencil.png";
-//
-/** Twitter */
-// import DarkTwitter from "../../public/assets/icons/TwitterDark.svg";
-// import LightTwitter from "../../public/assets/icons/TwitterLight.svg";
-/** Codepen */
-// import DarkCodepen from "../../public/assets/icons/CodepenDark.svg";
-// import LightCodepen from "../../public/assets/icons/CodepenLight.svg";
+
+
+import { prisma } from "../lib/prisma";
 
 const AboutMe = (props) => {
   const [currentTheme, setCurrentTheme] = useState();
