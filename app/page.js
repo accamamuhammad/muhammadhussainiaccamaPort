@@ -1,4 +1,6 @@
-"use client";
+import { prisma } from "./lib/prisma";
+import { getJoke } from "./lib/api.js";
+
 import NavBar from "./components/NavBar";
 import AboutMe from "./components/AboutMe";
 import Projects from "./components/Projects";
@@ -7,114 +9,44 @@ import Education from "./components/Education";
 import Posts from "./components/Posts";
 import TechStack from "./components/TechStack";
 
-export default function Home() {
-  // About Me
-  const description = {
-    intro: "Hi 👋, my name is ",
-    name: "Accama Muhammad ",
-    aboutMe:
-      "Hey there 👋, I’m Muhammad, part code wrangler, part idea launcher. I bring ideas to life on the web, building sites that feel alive, tell stories, and actually get things done. When I’m not buried in React components or chasing down a stubborn bug, I’m exploring the worlds of blockchain and AI always tinkering, experimenting, and seeing what’s possible. I’m here to build cool stuff, learn endlessly, and push my creativity further. 🚀",
+export default async function Home() {
+  const profile = await prisma.profile.findFirst({
+    include: {
+      links: true,
+      projects: true,
+      experience: true,
+      education: true,
+      posts: true,
+      techStack: true,
+    },
+  });
 
-    links: {
-      Github: "https://github.com/accamamuhammad",
-      Blog: "https://accamamuhammad.hashnode.dev/",
-      Dribble: "https://dribbble.com/accamamuhammad17",
-      // Twitter: "https://github.com/accamamuhammad",
-      // Instagram: "https://github.com/accamamuhammad",
-      // Codepen: "https://github.com/accamamuhammad",
-    },
-  };
+  if (!profile) {
+    return <div>No profile data found.</div>;
+  }
 
-  // My Projects
-  const projects = [
-    {
-      title: "LoadStack",
-      link: "https://vision-template-website.vercel.app/",
-      description:
-        "AI powered site that gives you the right VS Code extensions based on what software your currently using 👨🏽‍💻",
-      state: "complete",
-    },
-    {
-      title: "Envision Consulting",
-      link: "https://vision-template-website.vercel.app/",
-      description:
-        "A polished, strategic website for coaches & consultants designed to attract and convert the right clients 🤝",
-      state: "complete",
-    },
-    {
-      link: "https://upreach-template-website.vercel.app/",
-      title: "Business Consultant",
-      description:
-        "A professionally built website designed for business coaches & consultants, that converts leads into clients 💼",
-      state: "complete",
-    },
-  ];
+  const {
+    name,
+    intro,
+    aboutMe,
+    links,
+    projects,
+    experience,
+    education,
+    posts,
+    techStack,
+  } = profile;
 
-  // Work Experience
-  const experience = [
-    {
-      workPlace: "Nile MSSN",
-      date: "December 2025 - Present",
-      position: "Web Developer",
-    },
-    {
-      workPlace: "Protus Web",
-      date: "August 2025 - Present",
-      position: "Founder & CTO",
-    },
-  ];
+  const joke = await getJoke();
 
-  // Education
-  const education = [
-    {
-      place: "Bro Code",
-      date: "May 2025",
-      title: "React Fundamentals: Mastering Hooks and Dynamic Rendering",
-    },
-    {
-      place: "FreeCodeCamp",
-      date: "September 2024",
-      title: "Front-End Web Development: HTML, CSS, JavaScript & TailwindCSS",
-    },
-  ];
-
-  // My blog posts
-  const posts = [
-    {
-      date: "04 09 2025",
-      title: "7 Tailwind CSS Features You're Not Using But Should",
-      link: "https://accamamuhammad.hashnode.dev/7-tailwind-css-features-youre-not-using-but-should",
-    },
-    {
-      date: "30 07 2024",
-      title: "7 Reasons Why TailwindCSS Outshines Traditional CSS",
-      link: "https://accamamuhammad.hashnode.dev/7-reasons-why-tailwindcss-outshines-traditional-css",
-    },
-  ];
-
-  // My Tech Stack
-  const techStack = [
-    { name: "HTML", state: "complete" },
-    { name: "CSS", state: "complete" },
-    { name: "React", state: "complete" },
-    { name: "NextJS", state: "complete" },
-    { name: "Tailwind", state: "complete" },
-    { name: "JavaScript", state: "complete" },
-    { name: "Typescript", state: "complete" },
-    { name: "Prisma", state: "complete" },
-    { name: "Neon", state: "complete" },
-    { name: "Git, Github", state: "complete" },
-        { name: "NodeJS", state: "complete" },
-    { name: "Vercel", state: "complete" },
-  ];
+  // console.log(joke[0].setup);
+  // console.log(joke[0].punchline);
 
   return (
     <main className="w-screen h-fit bg-primaryBg flex items-center justify-center">
-      <div
-        className={`${"font-mono w-screen h-fit sm:w-[760px] gap-12 sm:gap-16 flex items-center justify-start flex-col"}`}
-      >
-        <NavBar />
-        <AboutMe data={description} />
+      <div className="font-mono w-screen h-fit sm:w-[760px] gap-12 sm:gap-16 flex items-center justify-start flex-col">
+        <NavBar name={name} intro={intro} links={links} />
+        <AboutMe data={aboutMe} />
         <Projects data={projects} />
         <WorkExperience data={experience} />
         <Education data={education} />

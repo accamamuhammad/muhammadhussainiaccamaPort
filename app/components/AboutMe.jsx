@@ -1,3 +1,4 @@
+"use client";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -12,31 +13,18 @@ import LightEmail from "../../public/assets/icons/EnveloperLight.svg";
 import DribbleIcon from "../../public/assets/icons/dribbble-logo.png";
 // Blog
 import BlogIcon from "../../public/assets/icons/pencil.png";
-
-
-import { prisma } from "../lib/prisma";
-
-const AboutMe = (props) => {
-  const [currentTheme, setCurrentTheme] = useState();
-
-  useEffect(() => {
-    if (document.documentElement.classList.value === "light-mode") {
-      setCurrentTheme(true);
-    } else {
-      setCurrentTheme(false);
-    }
-  }, []);
+export default function AboutMe({ data, currentTheme }) {
+  const links = data?.links || {}; 
 
   return (
-    <div id="aboutMe" className='pl-7 pr-11'>
-      <h1 className="text-2xl text-primaryText font-semibold">
-        Hey there!
-      </h1>
+    <div id="aboutMe" className="pl-7 pr-11">
+      <h1 className="text-2xl text-primaryText font-semibold">Hey there!</h1>
       <p className="mt-4 text-xs text-justify sm:text-sm leading-[1.35rem] sm:leading-[1.6rem] text-primaryText">
-        {props.data.intro}
-        <span className="text-secondaryText">{props.data.name}</span>
-        {props.data.aboutMe}
+        {data?.intro || ""}
+        <span className="text-secondaryText">{data?.name || ""}</span>
+        {data?.aboutMe || ""}
       </p>
+
       <div className="mt-3 gap-4 flex flex-row items-center justify-start">
         <p className="text-secondaryText font-medium text-xs sm:text-sm leading-[1.55rem]">
           Find me on
@@ -50,29 +38,31 @@ const AboutMe = (props) => {
               src={currentTheme ? DarkEmail : LightEmail}
             />
           </Link>
-          <Link href={props.data.links.Github} target="blank">
-            <Image
-              width={14}
-              height={14}
-              alt="Github Icon"
-              src={currentTheme ? DarkGithub : LightGithub}
-            />
-          </Link>
-          <Link href={props.data.links.Dribble} target="blank">
-            <Image
-              width={14}
-              height={14}
-              alt="dribble Icon"
-              src={DribbleIcon}
-            />
-          </Link>
-          <Link href={props.data.links.Blog} target="blank">
-            <Image width={14} height={14} alt="Blog Icon" src={BlogIcon} />
-          </Link>
+
+          {links.Github && (
+            <Link href={links.Github} target="_blank">
+              <Image
+                width={14}
+                height={14}
+                alt="Github Icon"
+                src={currentTheme ? DarkGithub : LightGithub}
+              />
+            </Link>
+          )}
+
+          {links.Dribble && (
+            <Link href={links.Dribble} target="_blank">
+              <Image width={14} height={14} alt="Dribble Icon" src={DribbleIcon} />
+            </Link>
+          )}
+
+          {links.Blog && (
+            <Link href={links.Blog} target="_blank">
+              <Image width={14} height={14} alt="Blog Icon" src={BlogIcon} />
+            </Link>
+          )}
         </div>
       </div>
     </div>
   );
-};
-
-export default AboutMe;
+}
